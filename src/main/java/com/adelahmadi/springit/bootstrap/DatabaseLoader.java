@@ -46,6 +46,8 @@ public class DatabaseLoader implements CommandLineRunner {
         }
 
         private void addUsersAndroles() {
+                logger.info("Admin Password: {}", rawSeedPassword);
+
                 String encoded = passwordEncoder.encode(rawSeedPassword);
 
                 Role userRole = roleService.save(new Role("ROLE_USER"));

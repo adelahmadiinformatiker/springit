@@ -14,8 +14,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.adelahmadi.springit.domain.User;
+import com.adelahmadi.springit.dto.RegisterRequest;
 import com.adelahmadi.springit.service.UserService;
-import com.adelahmadi.springit.web.dto.RegisterRequest;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -57,18 +57,20 @@ public class AuthController {
         }
 
         if (br.hasErrors()) {
+            // Return to registration page if there are errors
             return RGISTER_PATH;
         }
 
         try {
             userService.register(form);
             model.addAttribute("success", true);
-            return RGISTER_PATH;
+            // Redirect to login page after successful registration
+            return "redirect:/login";
         } catch (IllegalArgumentException ex) {
             br.rejectValue("email", "email.exists", ex.getMessage());
+            // Return to registration page if email already exists
             return RGISTER_PATH;
         }
-
     }
 
     @GetMapping("/activate/{email}/{activationCode}")

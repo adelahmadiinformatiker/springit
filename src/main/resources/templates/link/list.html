@@ -121,8 +121,7 @@
                 const data = await res.json();
                 return data;
               } catch (e) {
-                const txt = await res.text();
-                console.error("Non-JSON response:", txt);
+                console.error("Error parsing JSON response:", e);
                 alert("Unexpected server response. Please try again later.");
                 return null;
               }
@@ -148,8 +147,8 @@
     const currentUser = /*[[${#authentication.name}]]*/ 'anonymous';
     const currentRoles = /*[[${#authentication.authorities}]]*/ '[]';
 
-    console.log("👤 Current user:", currentUser);
-    console.log("🔑 Roles:", currentRoles);
+    // console.log("👤 Current user:", currentUser);
+    // console.log("🔑 Roles:", currentRoles);
     /*]]>*/
   </script>
 

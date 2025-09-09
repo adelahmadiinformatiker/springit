@@ -8,8 +8,8 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 
 import com.adelahmadi.springit.domain.User;
+import com.adelahmadi.springit.dto.RegisterRequest;
 import com.adelahmadi.springit.repository.UserRepository;
-import com.adelahmadi.springit.web.dto.RegisterRequest;
 
 import jakarta.transaction.Transactional;
 

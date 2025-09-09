@@ -1,4 +1,4 @@
-package com.adelahmadi.springit.web.dto.validation;
+package com.adelahmadi.springit.dto.validation;
 
 import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;

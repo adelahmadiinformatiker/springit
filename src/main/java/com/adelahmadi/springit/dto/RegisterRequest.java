@@ -1,4 +1,4 @@
-package com.adelahmadi.springit.web.dto;
+package com.adelahmadi.springit.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

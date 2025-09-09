@@ -71,7 +71,6 @@ public class SecurityConfig {
         }
 
         // DelegatingPasswordEncoder supports {bcrypt}, {noop}, ...
-        // DelegatingPasswordEncoder supports {bcrypt}, {noop}, ...
         @Bean
         public PasswordEncoder passwordEncoder() {
                 return PasswordEncoderFactories.createDelegatingPasswordEncoder();
