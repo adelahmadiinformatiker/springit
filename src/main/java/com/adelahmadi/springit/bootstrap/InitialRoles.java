@@ -1,10 +1,13 @@
 package com.adelahmadi.springit.bootstrap;
 
-public class InitialRoles {
+import lombok.experimental.UtilityClass;
 
-    private InitialRoles() {
-        // Prevent instantiation
-    }
+/**
+ * Initial roles to be created in the system.
+ */
+@UtilityClass // makes the class final, adds a private constructor, and makes all fields
+              // static Whit Lombok dependency
+public class InitialRoles {
 
     public static final String ADMIN = "ADMIN";
     public static final String USER = "USER";

@@ -1,10 +1,12 @@
 // src\main\java\com\adelahmadi\springit\controller\AuthController.java
 package com.adelahmadi.springit.controller;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -24,41 +26,48 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class AuthController {
 
-    private final Logger logger = LoggerFactory.getLogger(AuthController.class);
     private final UserService userService;
-    private static final String RGISTER_PATH = "auth/register";
+    private static final String REGISTER_PATH = "auth/register";
 
+    // Show login form
     @GetMapping("/login")
     public String login() {
-        // Return the login view
-        return "auth/login"; // Ensure you have a login.html in your templates directory
+        return "auth/login";
     }
 
+    // Show user profile
     @GetMapping("/profile")
     public String profile() {
         return "auth/profile";
     }
 
+    // Show registration form
     @GetMapping("/register")
     public String showRegister(Model model) {
         model.addAttribute("form", new RegisterRequest());
-        logger.info("GET /register success? {}", model.asMap().get("success"));
-        return RGISTER_PATH;
+        return REGISTER_PATH;
     }
 
+    // Handle registration form submission
     @PostMapping("/register")
     public String doRegister(
             @Valid @ModelAttribute("form") RegisterRequest form,
-            BindingResult br,
+            BindingResult bindingResult,
             Model model) {
+
         if (!form.getPassword().equals(form.getConfirmPassword())) {
-            br.rejectValue("confirmPassword", "password.mismatch",
+            bindingResult.rejectValue("confirmPassword", "password.mismatch",
                     "Password & Password Confirmation do not match.");
         }
 
-        if (br.hasErrors()) {
-            // Return to registration page if there are errors
-            return RGISTER_PATH;
+        if (bindingResult.hasErrors()) {
+            List<String> errors = bindingResult.getAllErrors()
+                    .stream()
+                    .map(DefaultMessageSourceResolvable::getDefaultMessage)
+                    .toList();
+
+            model.addAttribute("errors", errors);
+            return REGISTER_PATH;
         }
 
         try {
@@ -67,12 +76,17 @@ public class AuthController {
             // Redirect to login page after successful registration
             return "redirect:/login";
         } catch (IllegalArgumentException ex) {
-            br.rejectValue("email", "email.exists", ex.getMessage());
-            // Return to registration page if email already exists
-            return RGISTER_PATH;
+            bindingResult.rejectValue("email", "email.exists", ex.getMessage());
+            List<String> errors = bindingResult.getAllErrors()
+                    .stream()
+                    .map(DefaultMessageSourceResolvable::getDefaultMessage)
+                    .toList();
+            model.addAttribute("errors", errors);
+            return REGISTER_PATH;
         }
     }
 
+    // Handle account activation
     @GetMapping("/activate/{email}/{activationCode}")
     public String activate(@PathVariable String email, @PathVariable String activationCode) {
         Optional<User> user = userService.findByEmailAndActivationCode(email, activationCode);

@@ -22,19 +22,29 @@ import com.adelahmadi.springit.service.UserService;
 
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Loads the database with some initial data.
+ * Primary data such as Users and Roles, then Links and Comments.
+ */
 @Component
 @RequiredArgsConstructor
 public class DatabaseLoader implements CommandLineRunner {
         private static final Logger logger = LoggerFactory.getLogger(DatabaseLoader.class);
 
+        // All Services needed here
         private final LinkService linkService;
         private final CommentService commentService;
         private final UserService userService;
         private final RoleService roleService;
+
+        // For encoding user passwords
         private final PasswordEncoder passwordEncoder;
 
+        // Password to use for seeded users; should be changed on first login
         @Value("${app.dev.seed-password:ChangeMe!123}")
         private String rawSeedPassword;
+
+        // Emails for seeded users. They shuld be unique in the system.
         private static final String USER_EMAIL = "user@gmail.com";
         private static final String ADMIN_EMAIL = "admin@gmail.com";
         private static final String MASTER_EMAIL = "master@gmail.com";
@@ -45,6 +55,7 @@ public class DatabaseLoader implements CommandLineRunner {
                 addSomeLinks(); // 2) seed links/comments
         }
 
+        // -- USERS & ROLES
         private void addUsersAndroles() {
                 logger.info("Admin Password: {}", rawSeedPassword);
 
@@ -93,6 +104,7 @@ public class DatabaseLoader implements CommandLineRunner {
                 logger.info("Database loaded with {} users and {} roles", userService.count(), roleService.count());
         }
 
+        // -- LINKS & COMMENTS
         private void addSomeLinks() {
                 Map<String, String> links = new LinkedHashMap<>();
                 links.put("Securing Spring Boot APIs and SPAs with OAuth 2.0",

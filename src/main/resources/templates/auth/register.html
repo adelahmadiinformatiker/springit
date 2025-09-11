@@ -16,6 +16,15 @@
         </div>
         <div class="col-md-3"></div>
     </div>
+    <div class="row" th:if="${errors}">
+        <div class="col-md-3"></div>
+        <div class="col-md-6 alert alert-danger" role="alert">
+            <ul>
+                <li th:each="err : ${errors}" th:text="${err}"></li>
+            </ul>
+        </div>
+        <div class="col-md-3"></div>
+    </div>
 
 
     <!-- User Registration form -->
